@@ -1,0 +1,76 @@
+name: Onboarding Screenshots
+
+# Snímky onboardingu ze simulátoru pro portfolio. Spouští se ručně
+# nebo pushem do větve claude/onboarding-screenshots, běžný build to neovlivní.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/onboarding-screenshots]
+
+jobs:
+  screenshots:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode a simulátory
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devices available | grep -i iphone | head -20
+
+      - name: Vybrat a spustit iPhone
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          best=None
+          for rt,devs in d.items():
+              if 'iOS' not in rt: continue
+              ver=tuple(int(x) for x in rt.split('iOS-')[1].split('-'))
+              for dev in devs:
+                  n=dev['name']
+                  if not n.startswith('iPhone'): continue
+                  score=(ver, 'Pro' in n and 'Max' not in n)
+                  if best is None or score>best[0]: best=(score,dev['udid'],n,rt)
+          print(best[1]); print(best[2]+' / '+best[3], file=sys.stderr)
+          ")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+
+      - name: Build pro testy
+        run: |
+          xcodebuild build-for-testing \
+            -project Kontrolka.xcodeproj -scheme Kontrolka \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -40
+
+      - name: Projít onboarding a nahrát video
+        run: |
+          mkdir -p out
+          xcrun simctl io "${{ steps.sim.outputs.udid }}" recordVideo --codec h264 --force out/onboarding.mp4 &
+          REC=$!
+          sleep 2
+          TEST_RUNNER_SCREENSHOT_DIR="$PWD/out" xcodebuild test-without-building \
+            -project Kontrolka.xcodeproj -scheme Kontrolka \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build \
+            -only-testing:KontrolkaUITests/OnboardingScreenshotTests \
+            -resultBundlePath out/result.xcresult | tail -60 || true
+          kill -INT $REC || true
+          sleep 3
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: onboarding-screenshots
+          path: |
+            out/*.png
+            out/*.mp4
+          if-no-files-found: warn
