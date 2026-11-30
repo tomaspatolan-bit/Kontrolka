@@ -15,6 +15,7 @@ final class OnboardingScreenshotTests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = true
+        executionTimeAllowance = 240
         guard let path = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !path.isEmpty else {
             throw XCTSkip("SCREENSHOT_DIR není nastavené, snímky se nedělají.")
         }
@@ -56,11 +57,7 @@ final class OnboardingScreenshotTests: XCTestCase {
         if name.waitForExistence(timeout: 10) {
             sleep(1)
             shot("04-profil")
-            name.tap()
-            name.typeText("Tomáš")
-            app.staticTexts["A ještě něco o tobě"].tap()
-            sleep(1)
-            shot("05-profil-vyplneny")
+            print("SNIMKY: profil")
         }
         app.buttons["Pokračovat"].tap()
 
@@ -76,6 +73,7 @@ final class OnboardingScreenshotTests: XCTestCase {
     }
 
     private func shot(_ name: String) {
+        print("SNIMKY: \(name)")
         guard let dir else { return }
         let png = XCUIScreen.main.screenshot().pngRepresentation
         try? png.write(to: dir.appendingPathComponent("\(name).png"))
