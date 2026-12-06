@@ -200,10 +200,11 @@
 				};
 			};
 			buildConfigurationList = 10DE09D3304B088100072088 /* Build configuration list for PBXProject "Kontrolka" */;
-			developmentRegion = en;
+			developmentRegion = cs;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				cs,
 				Base,
 			);
 			mainGroup = 10DE09CF304B088100072088;

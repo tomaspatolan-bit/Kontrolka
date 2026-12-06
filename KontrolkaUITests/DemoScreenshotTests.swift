@@ -42,6 +42,17 @@ final class DemoScreenshotTests: XCTestCase {
         sleep(3) // doběhnou animace vstupu widgetů
         shot("10-domu")
 
+        // 1b. Karusel vozidel: swipe na stránku „+“ (Přidat vozidlo)
+        let car = app.staticTexts["Škoda Octavia"]
+        if car.waitForExistence(timeout: 5) {
+            car.swipeLeft()
+            sleep(2)
+            shot("19-karusel-pridat")
+            car.swipeRight()
+            if !car.isHittable { app.staticTexts["Přidat vozidlo"].swipeRight() }
+            sleep(2)
+        }
+
         // 2. Vozidlo → detail termínu
         if tap(app.staticTexts["Škoda Octavia"]) {
             sleep(2)
@@ -49,9 +60,6 @@ final class DemoScreenshotTests: XCTestCase {
             if tap(app.staticTexts["STK"]) {
                 sleep(2)
                 shot("12-detail-terminu")
-                app.swipeUp()
-                sleep(1)
-                shot("13-detail-terminu-dole")
                 back()
             }
             back()
@@ -94,11 +102,16 @@ final class DemoScreenshotTests: XCTestCase {
 
     @discardableResult
     private func tap(_ element: XCUIElement) -> Bool {
-        guard element.waitForExistence(timeout: 6), element.isHittable else {
+        guard element.waitForExistence(timeout: 6) else {
             print("SNIMKY: nenalezeno \(element)")
             return false
         }
-        element.tap()
+        if element.isHittable {
+            element.tap()
+        } else {
+            // Prvek uvnitř karuselu nemusí hlásit hittable, klepneme na jeho střed
+            element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
         return true
     }
 

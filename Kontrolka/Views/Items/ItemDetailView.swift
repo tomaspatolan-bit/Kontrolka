@@ -116,7 +116,7 @@ struct ItemDetailView: View {
                     .font(.system(size: 15))
                     .foregroundStyle(Color.brandTextSecondary)
                 Spacer()
-                Text(item.dueDate.formatted(date: .long, time: .omitted))
+                Text(item.dueDate.formatted(Date.FormatStyle(date: .long, time: .omitted).locale(Locale(identifier: "cs_CZ"))))
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(Color.brandTextPrimary)
             }
