@@ -33,7 +33,7 @@ struct ThingDetailView: View {
                     heroCard
 
                     Text("TERMÍNY")
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(size: 13, weight: .semibold)
                         .foregroundStyle(Color.brandTextPrimary)
                         .padding(.leading, 4)
 
@@ -99,12 +99,12 @@ struct ThingDetailView: View {
 
             HStack {
                 Text(thing.name)
-                    .font(.system(size: 20, weight: .bold))
+                    .scaledFont(size: 20, weight: .bold)
                     .foregroundStyle(Color.brandTextPrimary)
                     .lineLimit(1)
                 Spacer()
                 Text(summaryLine)
-                    .font(.system(size: 13))
+                    .scaledFont(size: 13)
                     .foregroundStyle(Color.brandTextSecondary)
             }
         }
@@ -125,7 +125,7 @@ struct ThingDetailView: View {
                 .accessibilityHidden(true)
         } else {
             Image(systemName: thing.category.iconName)
-                .font(.system(size: 56))
+                .scaledFont(size: 56)
                 .foregroundStyle(Color.brandAccent)
                 .accessibilityHidden(true)
         }
@@ -142,10 +142,10 @@ struct ThingDetailView: View {
     private var emptyState: some View {
         VStack(spacing: 8) {
             Text("Zatím žádné termíny")
-                .font(.system(size: 15, weight: .semibold))
+                .scaledFont(size: 15, weight: .semibold)
                 .foregroundStyle(Color.brandTextPrimary)
             Text("Přidej první termín tlačítkem níže.")
-                .font(.system(size: 13))
+                .scaledFont(size: 13)
                 .foregroundStyle(Color.brandTextSecondary)
         }
         .frame(maxWidth: .infinity)
@@ -157,11 +157,16 @@ struct ThingDetailView: View {
             showingAdd = true
         } label: {
             Text("Přidat termín")
-                .font(.system(size: 16, weight: .semibold))
+                .scaledFont(size: 16, weight: .semibold)
                 .foregroundStyle(Color.brandAccent)
                 .frame(maxWidth: .infinity)
                 .frame(height: 51)
                 .background(
+                    // Podklad karty: na sytém gradientu by text i čárkovaný rámeček neměly kontrast
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Color.surfaceCardBase.opacity(0.9))
+                )
+                .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .stroke(Color.brandAccent, style: StrokeStyle(lineWidth: 1.5, dash: [6]))
                 )
@@ -177,7 +182,7 @@ struct ThingDetailView: View {
                 Image(systemName: "trash")
                 Text("Smazat věc")
             }
-            .font(.system(size: 16, weight: .semibold))
+            .scaledFont(size: 16, weight: .semibold)
             .foregroundStyle(Color.urgencyCriticalText)
             .frame(maxWidth: .infinity)
             .padding(16)
@@ -221,7 +226,7 @@ struct ThingRowCard: View {
                     .fill((nearest?.urgency.color ?? Color.brandAccent).opacity(0.15))
                     .frame(width: 44, height: 44)
                 Image(systemName: thing.category.iconName)
-                    .font(.system(size: 18, weight: .semibold))
+                    .scaledFont(size: 18, weight: .semibold)
                     .foregroundStyle(nearest?.urgency.color ?? Color.brandAccent)
             }
 
@@ -232,7 +237,7 @@ struct ThingRowCard: View {
                     .lineLimit(1)
 
                 if let nearest {
-                    Text("\(nearest.title) · \(nearest.shortDeadline)")
+                    TitleDeadlineText(title: nearest.title, deadline: nearest.shortDeadline)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(nearest.urgency.textColor)
                         .lineLimit(1)
@@ -246,7 +251,7 @@ struct ThingRowCard: View {
             Spacer(minLength: 8)
 
             Image(systemName: "chevron.right")
-                .font(.system(size: 14, weight: .semibold))
+                .scaledFont(size: 14, weight: .semibold)
                 .foregroundStyle(Color.brandTextSecondary)
         }
         .padding(12)

@@ -17,7 +17,7 @@ extension Color {
         Color(uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark
                 ? Self.color(from: "#E08A63")
-                : Self.color(from: "#C96F4A")
+                : Self.color(from: "#A24E2C") // 4,8:1 na kartě, bílá na něm 5,7:1 (dřív #C96F4A, 3:1)
         })
     }
     
@@ -46,7 +46,7 @@ extension Color {
         Color(uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark
                 ? Self.color(from: "#E8A15C")
-                : Self.color(from: "#D98A3D")
+                : Self.color(from: "#B8701F") // bílá ikona 3,9:1 (dřív #D98A3D, 2,7:1)
         })
     }
     
@@ -75,7 +75,7 @@ extension Color {
         Color(uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark
                 ? Self.color(from: "#F0B478")
-                : Self.color(from: "#B06B1F")
+                : Self.color(from: "#8F5414") // 5,1:1 na kartě (dřív #B06B1F, 3,5:1)
         })
     }
     
@@ -104,7 +104,7 @@ extension Color {
         Color(uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark
                 ? Self.color(from: "#B5A99B")
-                : Self.color(from: "#8A7F76")
+                : Self.color(from: "#675D54") // 5,4:1 na kartě (dřív #8A7F76, 3,3:1)
         })
     }
     

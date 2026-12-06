@@ -63,11 +63,11 @@ struct ProfileEditView: View {
             Circle().fill(Color.brandAccent)
             if name.trimmingCharacters(in: .whitespaces).isEmpty {
                 Image(systemName: "person.fill")
-                    .font(.system(size: 30, weight: .bold))
+                    .scaledFont(size: 30, weight: .bold)
                     .foregroundStyle(Color.white)
             } else {
                 Text(Profile.initial(from: name))
-                    .font(.system(size: 30, weight: .bold))
+                    .scaledFont(size: 30, weight: .bold)
                     .foregroundStyle(Color.white)
             }
         }
@@ -80,7 +80,7 @@ struct ProfileEditView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label)
-                .font(.system(size: 12, weight: .medium))
+                .scaledFont(size: 12, weight: .medium)
                 .foregroundStyle(Color.brandTextSecondary)
             content()
                 .padding(.horizontal, 14)

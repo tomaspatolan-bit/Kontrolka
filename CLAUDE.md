@@ -21,11 +21,23 @@ popis modelu/views v [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md).
 - Barvy jen pro urgenci (`Urgency` → brand barvy v `BrandColors.swift`); jinak systémové barvy
   a fonty, Dynamic Type, Dark Mode, VoiceOver labely na interaktivních prvcích.
 - Uvnitř tabů je navigace `NavigationStack` (push) + sheety.
-- **Vlastní bottom bar** (`MainTabView.swift`): Liquid Glass kapsle se 3 taby (**Domů**, **Přehled**,
-  **Profil**) roztažená přes šířku, plus **oddělené akční „+"** (`AddButton`) na stejném řádku vpravo.
-  Není to nativní `TabView` (ten neumí akční „+" oddělený vpravo se správným zarovnáním) — layout
-  řídíme sami v `safeAreaInset(edge: .bottom)`, materiál zůstává nativní Liquid Glass. Přepínání tabů
-  jde přes `AppTab` + `currentTab`. „+" otevírá confirmation dialog (ručně / vyfotit).
+- **Spodní lišta** (`MainTabView.swift`): nativní `TabView` s Liquid Glass a 3 taby (**Domů**,
+  **Přehled**, **Profil**). Akční **„+"** je čtvrtý `Tab` s `role: .search`, díky tomu ho systém
+  vykreslí odděleně vpravo. Výběr `AppTab.add` nepřepíná obsah: binding `tabSelection` ho zachytí,
+  nechá vybraný původní tab a otevře confirmation dialog (ručně / vyfotit).
+- **Písmo:** systémové, v pevných velikostech z Figmy přes `.scaledFont(size:weight:)`
+  (`DesignSystem/ScaledFont.swift`), které škáluje s Dynamic Type. Nepoužívej
+  `.font(.system(size:))`. Výjimka je animace v `OnboardingShowcase.swift` (sedí na Figmu).
+  Strop velikosti je `.xxxLarge` v `KontrolkaApp` (widgety mají pevnou výšku).
+- **Kontrast:** barevné tokeny v `BrandColors.swift` drží WCAG AA (text 4,5:1 na kartě
+  `surfaceCardBase`). Na gradientu pozadí piš jen `brandTextPrimary` a ovládací prvky dávej
+  na podklad karty. Nové barvy přidávej jen s ověřeným kontrastem.
+- **Termíny:** počet dní počítej přes `item.daysUntilDue` (kalendářní dny od půlnoci, nezávisle
+  na hodině), text s počtem dní přes `czechDays(_:)` (1 den / 2–4 dny / 5+ dní). Při nedostatku
+  místa se zkracuje název, ne lhůta (`TitleDeadlineText`).
+- **Ukázková data:** spouštěcí argument `-demoData` (`App/DemoData.swift`) naplní úložiště
+  v paměti pro snímky obrazovek. Notifikace se pro ně neplánují. Snímky dělá workflow
+  `screenshots.yml` přes `KontrolkaUITests/DemoScreenshotTests.swift`.
 
 ## Klíčová pravidla (invarianty)
 

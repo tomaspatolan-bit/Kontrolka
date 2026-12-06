@@ -239,20 +239,20 @@ struct DomuView: View {
         Link(destination: URL(string: UIApplication.openSettingsURLString)!) {
             HStack(spacing: 12) {
                 Image(systemName: "bell.slash.fill")
-                    .font(.system(size: 18))
+                    .scaledFont(size: 18)
                     .foregroundStyle(Color.urgencyWarningText)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Notifikace jsou vypnuté")
-                        .font(.system(size: 14, weight: .semibold))
+                        .scaledFont(size: 14, weight: .semibold)
                         .foregroundStyle(Color.brandTextPrimary)
                     Text("Bez nich tě na termíny neupozorníme. Klepni pro zapnutí.")
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                         .foregroundStyle(Color.brandTextSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledFont(size: 13, weight: .semibold)
                     .foregroundStyle(Color.brandTextSecondary)
             }
             .padding(14)
@@ -295,10 +295,10 @@ struct DomuView: View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Co chceš hlídat?")
-                    .font(.system(size: 20, weight: .bold))
+                    .scaledFont(size: 20, weight: .bold)
                     .foregroundStyle(Color.brandTextPrimary)
                 Text("Vyber kategorii a přidej první termín — o připomenutí se postará Kontrolka.")
-                    .font(.system(size: 14))
+                    .scaledFont(size: 14)
                     .foregroundStyle(Color.brandTextSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -323,7 +323,7 @@ struct DomuView: View {
             VStack(spacing: 10) {
                 HStack {
                     Text(category.widgetTitle)
-                        .font(.system(size: 15, weight: .semibold))
+                        .scaledFont(size: 15, weight: .semibold)
                         .foregroundStyle(Color.brandTextPrimary)
                     Spacer()
                     addPill
@@ -359,11 +359,11 @@ struct DomuView: View {
                 }
 
                 Text(category.widgetTitle)
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(size: 15, weight: .semibold)
                     .foregroundStyle(Color.brandTextPrimary)
 
                 Text("Přidat")
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledFont(size: 13, weight: .semibold)
                     .foregroundStyle(Color.brandAccent)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -385,7 +385,7 @@ struct DomuView: View {
                 .scaledToFit()
         } else {
             Image(systemName: category.iconName)
-                .font(.system(size: 40))
+                .scaledFont(size: 40)
                 .foregroundStyle(Color.brandAccent)
         }
     }
@@ -394,9 +394,9 @@ struct DomuView: View {
     private var addPill: some View {
         HStack(spacing: 4) {
             Image(systemName: "plus")
-                .font(.system(size: 12, weight: .bold))
+                .scaledFont(size: 12, weight: .bold)
             Text("Přidat")
-                .font(.system(size: 13, weight: .semibold))
+                .scaledFont(size: 13, weight: .semibold)
         }
         .foregroundStyle(Color.brandAccent)
         .padding(.horizontal, 10)
@@ -407,7 +407,7 @@ struct DomuView: View {
     // Kruhové „+" v rohu ilustrace u malých karet
     private var plusBadge: some View {
         Image(systemName: "plus")
-            .font(.system(size: 11, weight: .bold))
+            .scaledFont(size: 11, weight: .bold)
             .foregroundStyle(Color.white)
             .padding(6)
             .background(Circle().fill(Color.brandAccent))
@@ -443,11 +443,11 @@ struct GreetingCard: View {
                     Circle().fill(Color.brandAccent)
                     if name.isEmpty {
                         Image(systemName: "person.fill")
-                            .font(.system(size: 16, weight: .bold))
+                            .scaledFont(size: 16, weight: .bold)
                             .foregroundStyle(Color.white)
                     } else {
                         Text(Profile.initial(from: name))
-                            .font(.system(size: 16, weight: .bold))
+                            .scaledFont(size: 16, weight: .bold)
                             .foregroundStyle(Color.white)
                     }
                 }
@@ -455,18 +455,18 @@ struct GreetingCard: View {
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text(name.isEmpty ? "Vítejte zpět" : name)
-                        .font(.system(size: 18, weight: .bold))
+                        .scaledFont(size: 18, weight: .bold)
                         .foregroundStyle(Color.brandTextPrimary)
                         .lineLimit(1)
                     Text("Osobní karta")
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                         .foregroundStyle(Color.brandTextSecondary)
                 }
 
                 Spacer(minLength: 0)
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledFont(size: 13, weight: .semibold)
                     .foregroundStyle(Color.brandTextSecondary)
             }
 
@@ -486,7 +486,7 @@ struct GreetingCard: View {
     private var documentsStrip: some View {
         if documents.isEmpty {
             Text("Zatím žádné doklady — klepni pro přidání")
-                .font(.system(size: 13))
+                .scaledFont(size: 13)
                 .foregroundStyle(Color.brandTextSecondary)
         } else {
             HStack(spacing: 8) {
@@ -495,7 +495,7 @@ struct GreetingCard: View {
                 }
                 if documents.count > 2 {
                     Text("+\(documents.count - 2)")
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(size: 12, weight: .semibold)
                         .foregroundStyle(Color.brandTextSecondary)
                 }
                 Spacer(minLength: 0)
@@ -507,17 +507,17 @@ struct GreetingCard: View {
         HStack(spacing: 8) {
             // Sloupec 1: ikona dokladu
             Image(systemName: "person.text.rectangle.fill")
-                .font(.system(size: 18))
-                .foregroundStyle(Color.brandAccent)
+                .scaledFont(size: 18)
+                .foregroundStyle(doc.urgency.color) // stejně jako v detailu: platný doklad zeleně
 
             // Sloupec 2: typ dokladu + datum platnosti (bez indikace, za jak dlouho vyprší)
             VStack(alignment: .leading, spacing: 1) {
                 Text(doc.title)
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledFont(size: 13, weight: .semibold)
                     .foregroundStyle(Color.brandTextPrimary)
                     .lineLimit(1)
                 Text(doc.validityShort)
-                    .font(.system(size: 12))
+                    .scaledFont(size: 12)
                     .foregroundStyle(Color.brandTextSecondary)
                     .lineLimit(1)
             }
@@ -540,11 +540,11 @@ struct VehicleWidget: View {
         VStack(spacing: 10) {
             HStack {
                 Text("Vaše vozidlo")
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(size: 15, weight: .semibold)
                     .foregroundStyle(Color.brandTextPrimary)
                 Spacer()
                 Text("\(summary.count) \(summary.count == 1 ? "položka" : "položky")")
-                    .font(.system(size: 12))
+                    .scaledFont(size: 12)
                     .foregroundStyle(Color.brandTextSecondary)
             }
 
@@ -561,7 +561,7 @@ struct VehicleWidget: View {
                         .fill(nearest.urgency.color)
                         .frame(width: 7, height: 7)
                     Text("\(nearest.title) vyprší \(nearest.shortDeadline)")
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(size: 13, weight: .semibold)
                         .foregroundStyle(nearest.urgency.textColor)
                         .lineLimit(1)
                     Spacer(minLength: 0)
@@ -600,7 +600,7 @@ struct SmallCategoryWidget: View {
             }
 
             Text(summary.category.widgetTitle)
-                .font(.system(size: 15, weight: .semibold))
+                .scaledFont(size: 15, weight: .semibold)
                 .foregroundStyle(Color.brandTextPrimary)
 
             if let nearest = summary.nearest {
@@ -608,8 +608,8 @@ struct SmallCategoryWidget: View {
                     Circle()
                         .fill(nearest.urgency.color)
                         .frame(width: 7, height: 7)
-                    Text("\(nearest.title) · \(nearest.shortDeadline)")
-                        .font(.system(size: 13, weight: .semibold))
+                    TitleDeadlineText(title: nearest.title, deadline: nearest.shortDeadline)
+                        .scaledFont(size: 13, weight: .semibold)
                         .foregroundStyle(nearest.urgency.textColor)
                         .lineLimit(1)
                 }
@@ -634,7 +634,7 @@ struct SmallCategoryWidget: View {
                 .accessibilityHidden(true)
         } else {
             Image(systemName: summary.category.iconName)
-                .font(.system(size: 40))
+                .scaledFont(size: 40)
                 .foregroundStyle(Color.brandAccent)
                 .accessibilityHidden(true)
         }
@@ -644,7 +644,7 @@ struct SmallCategoryWidget: View {
 private struct WidgetEmptyStatus: View {
     var body: some View {
         Text("Nic nesledováno")
-            .font(.system(size: 13))
+            .scaledFont(size: 13)
             .foregroundStyle(Color.brandTextSecondary)
             .lineLimit(1)
     }

@@ -144,8 +144,8 @@ struct ProfileView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(Color.brandTextSecondary)
+                .scaledFont(size: 12, weight: .semibold)
+                .foregroundStyle(Color.brandTextPrimary) // na gradientu je sekundární text nečitelný
                 .padding(.leading, 4)
             VStack(spacing: 8) {
                 content()
@@ -174,11 +174,11 @@ struct ProfileSummaryCard: View {
                 Circle().fill(Color.brandAccent)
                 if name.isEmpty {
                     Image(systemName: "person.fill")
-                        .font(.system(size: 24, weight: .bold))
+                        .scaledFont(size: 24, weight: .bold)
                         .foregroundStyle(Color.white)
                 } else {
                     Text(Profile.initial(from: name))
-                        .font(.system(size: 24, weight: .bold))
+                        .scaledFont(size: 24, weight: .bold)
                         .foregroundStyle(Color.white)
                 }
             }
@@ -186,18 +186,18 @@ struct ProfileSummaryCard: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(name.isEmpty ? "Doplň profil" : name)
-                    .font(.system(size: 18, weight: .semibold))
+                    .scaledFont(size: 18, weight: .semibold)
                     .foregroundStyle(Color.brandTextPrimary)
                     .lineLimit(1)
                 Text(subtitle)
-                    .font(.system(size: 13))
+                    .scaledFont(size: 13)
                     .foregroundStyle(Color.brandTextSecondary)
             }
 
             Spacer(minLength: 0)
 
             Image(systemName: "chevron.right")
-                .font(.system(size: 14, weight: .semibold))
+                .scaledFont(size: 14, weight: .semibold)
                 .foregroundStyle(Color.brandTextSecondary)
         }
         .padding(18)
@@ -218,21 +218,21 @@ struct ProfileRow: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
-                .font(.system(size: 16))
+                .scaledFont(size: 16)
                 .foregroundStyle(Color.brandAccent)
                 .frame(width: 24)
             Text(title)
-                .font(.system(size: 16))
+                .scaledFont(size: 16)
                 .foregroundStyle(Color.brandTextPrimary)
             Spacer()
             if let trailing {
                 Text(trailing)
-                    .font(.system(size: 15))
+                    .scaledFont(size: 15)
                     .foregroundStyle(Color.brandTextSecondary)
             }
             if showsChevron {
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledFont(size: 13, weight: .semibold)
                     .foregroundStyle(Color.brandTextSecondary)
             }
         }

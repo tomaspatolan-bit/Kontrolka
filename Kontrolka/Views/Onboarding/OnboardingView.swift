@@ -51,13 +51,13 @@ struct OnboardingView: View {
                 .accessibilityHidden(true)
 
             Text("Vítej v Kontrolce")
-                .font(.system(size: 28, weight: .bold))
+                .scaledFont(size: 28, weight: .bold)
                 .foregroundStyle(Color.brandTextPrimary)
                 .multilineTextAlignment(.center)
                 .padding(.top, 28)
 
             Text("Appka, co tě upozorní dřív, než uvidíš tu skutečnou kontrolku.")
-                .font(.system(size: 16))
+                .scaledFont(size: 16)
                 .foregroundStyle(Color.brandTextSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.top, 12)
@@ -87,10 +87,10 @@ struct OnboardingView: View {
             VStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Všechno na jednom místě")
-                        .font(.system(size: 24, weight: .bold))
+                        .scaledFont(size: 24, weight: .bold)
                         .foregroundStyle(Color.brandTextPrimary)
                     Text("Auto, dům, mazlíček i doklady — Kontrolka hlídá termíny u všeho, co vlastníš.")
-                        .font(.system(size: 16))
+                        .scaledFont(size: 16)
                         .foregroundStyle(Color.brandTextSecondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -145,12 +145,12 @@ struct OnboardingView: View {
     private var profileStep: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("A ještě něco o tobě")
-                .font(.system(size: 24, weight: .bold))
+                .scaledFont(size: 24, weight: .bold)
                 .foregroundStyle(Color.brandTextPrimary)
                 .padding(.top, 100)
 
             Text("Datum narození appce třeba pomůže spočítat, kdy přesně ti vyprší občanka.")
-                .font(.system(size: 16))
+                .scaledFont(size: 16)
                 .foregroundStyle(Color.brandTextSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 12)
@@ -185,12 +185,12 @@ struct OnboardingView: View {
     private var addFirstItemStep: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Přidej první věc")
-                .font(.system(size: 24, weight: .bold))
+                .scaledFont(size: 24, weight: .bold)
                 .foregroundStyle(Color.brandTextPrimary)
                 .padding(.top, 90)
 
             Text("Vyber, co chceš hlídat jako první. Zbytek klidně doplníš později.")
-                .font(.system(size: 16))
+                .scaledFont(size: 16)
                 .foregroundStyle(Color.brandTextSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 12)
@@ -211,7 +211,7 @@ struct OnboardingView: View {
             Button("Zatím přeskočit") {
                 finish()
             }
-            .font(.system(size: 15, weight: .semibold))
+            .scaledFont(size: 15, weight: .semibold)
             .foregroundStyle(Color.brandTextSecondary)
             .frame(maxWidth: .infinity)
             .padding(.top, 8)
@@ -236,7 +236,7 @@ struct OnboardingView: View {
                     .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
                 Text(category.widgetTitle)
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(size: 15, weight: .semibold)
                     .foregroundStyle(Color.brandTextPrimary)
             }
             .padding(.vertical, 16)
@@ -259,7 +259,7 @@ struct OnboardingView: View {
                 .scaledToFit()
         } else {
             Image(systemName: category.iconName)
-                .font(.system(size: 36))
+                .scaledFont(size: 36)
                 .foregroundStyle(Color.brandAccent)
         }
     }
@@ -272,7 +272,7 @@ struct OnboardingView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label)
-                .font(.system(size: 12, weight: .medium))
+                .scaledFont(size: 12, weight: .medium)
                 .foregroundStyle(Color.brandTextSecondary)
             content()
                 .padding(.horizontal, 14)
@@ -319,7 +319,7 @@ struct OnboardingPrimaryButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 16, weight: .semibold))
+                .scaledFont(size: 16, weight: .semibold)
                 .foregroundStyle(Color.white)
                 .frame(maxWidth: .infinity)
                 .frame(height: 51)

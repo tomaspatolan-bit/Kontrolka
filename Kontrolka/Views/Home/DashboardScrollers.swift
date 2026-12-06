@@ -79,17 +79,20 @@ struct WrapScroller<Page: View>: View {
             ForEach(0..<total, id: \.self) { i in
                 if i == realCount {
                     Image(systemName: "plus")
-                        .font(.system(size: 8, weight: .black))
-                        .foregroundStyle(i == activeIndex ? Color.brandAccent : Color.brandTextSecondary.opacity(0.45))
+                        .scaledFont(size: 8, weight: .black)
+                        .foregroundStyle(i == activeIndex ? Color.brandTextPrimary : Color.brandTextSecondary.opacity(0.6))
                 } else {
                     Circle()
-                        .fill(i == activeIndex ? Color.brandAccent : Color.brandTextSecondary.opacity(0.3))
+                        .fill(i == activeIndex ? Color.brandTextPrimary : Color.brandTextSecondary.opacity(0.5))
                         .frame(width: 7, height: 7)
                 }
             }
         }
         .frame(maxWidth: .infinity)
         .animation(.snappy, value: activeIndex)
+        // Aktivní tečka je neutrální, ať nesplývá s barvami naléhavosti (barva jen pro urgenci)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(activeIndex == realCount ? "Stránka přidat, \(activeIndex + 1) z \(total)" : "Stránka \(activeIndex + 1) z \(total)")
     }
 }
 
@@ -106,7 +109,7 @@ struct CategoryArt: View {
                 .accessibilityHidden(true)
         } else {
             Image(systemName: category.iconName)
-                .font(.system(size: 36))
+                .scaledFont(size: 36)
                 .foregroundStyle(Color.brandAccent)
                 .accessibilityHidden(true)
         }
@@ -121,10 +124,10 @@ struct AddContent: View {
     var body: some View {
         VStack(spacing: 10) {
             Image(systemName: "plus.circle.fill")
-                .font(.system(size: 34))
+                .scaledFont(size: 34)
                 .foregroundStyle(Color.brandAccent)
             Text(title)
-                .font(.system(size: 15, weight: .semibold))
+                .scaledFont(size: 15, weight: .semibold)
                 .foregroundStyle(Color.brandAccent)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -152,7 +155,7 @@ struct VehicleThingContent: View {
         VStack(alignment: .leading, spacing: 12) {
             // Řádek s názvem vozidla
             Text(thing.name)
-                .font(.system(size: 17, weight: .bold))
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundStyle(Color.brandTextPrimary)
                 .lineLimit(1)
 
@@ -184,12 +187,12 @@ struct VehicleThingContent: View {
     private func dateRow(_ item: TrackedItem) -> some View {
         HStack(spacing: 8) {
             Text(item.title)
-                .font(.system(size: 13, weight: .medium))
+                .scaledFont(size: 13, weight: .medium)
                 .foregroundStyle(Color.brandTextPrimary)
                 .lineLimit(1)
             Spacer(minLength: 6)
             Text(item.compactDeadline)
-                .font(.system(size: 13, weight: .semibold))
+                .scaledFont(size: 13, weight: .semibold)
                 .foregroundStyle(item.urgency.textColor)
                 .lineLimit(1)
         }
@@ -199,7 +202,7 @@ struct VehicleThingContent: View {
     private func plusRow(_ type: String) -> some View {
         HStack(spacing: 8) {
             Text(type)
-                .font(.system(size: 13, weight: .medium))
+                .scaledFont(size: 13, weight: .medium)
                 .foregroundStyle(Color.brandTextSecondary)
                 .lineLimit(1)
             Spacer(minLength: 6)
@@ -207,7 +210,7 @@ struct VehicleThingContent: View {
                 onAddDeadline(type)
             } label: {
                 Image(systemName: "plus.circle.fill")
-                    .font(.system(size: 16))
+                    .scaledFont(size: 16)
                     .foregroundStyle(Color.brandAccent)
             }
             .buttonStyle(.plain)
@@ -228,21 +231,21 @@ struct SmallThingContent: View {
                 .frame(height: 64)
 
             Text(thing.name)
-                .font(.system(size: 15, weight: .semibold))
+                .scaledFont(size: 15, weight: .semibold)
                 .foregroundStyle(Color.brandTextPrimary)
                 .lineLimit(1)
 
             if let nearest = thing.nearestItem {
                 HStack(spacing: 5) {
                     Circle().fill(nearest.urgency.color).frame(width: 7, height: 7)
-                    Text("\(nearest.title) · \(nearest.compactDeadline)")
-                        .font(.system(size: 13, weight: .semibold))
+                    TitleDeadlineText(title: nearest.title, deadline: nearest.compactDeadline)
+                        .scaledFont(size: 13, weight: .semibold)
                         .foregroundStyle(nearest.urgency.textColor)
                         .lineLimit(1)
                 }
             } else {
                 Text("Zatím žádný termín")
-                    .font(.system(size: 13))
+                    .scaledFont(size: 13)
                     .foregroundStyle(Color.brandTextSecondary)
                     .lineLimit(1)
             }
@@ -265,14 +268,14 @@ struct SmallItemContent: View {
                 .frame(height: 64)
 
             Text(item.title)
-                .font(.system(size: 15, weight: .semibold))
+                .scaledFont(size: 15, weight: .semibold)
                 .foregroundStyle(Color.brandTextPrimary)
                 .lineLimit(1)
 
             HStack(spacing: 5) {
                 Circle().fill(item.urgency.color).frame(width: 7, height: 7)
                 Text(item.compactDeadline)
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledFont(size: 13, weight: .semibold)
                     .foregroundStyle(item.urgency.textColor)
                     .lineLimit(1)
             }
@@ -280,5 +283,27 @@ struct SmallItemContent: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+// MARK: - Název termínu a lhůta na jednom řádku
+
+/// „Revize kotle · za 24 dní“: při nedostatku místa se zkracuje název, lhůta zůstane celá.
+/// Písmo a barvu dědí z okolí (`.font`, `.foregroundStyle`).
+struct TitleDeadlineText: View {
+    let title: String
+    let deadline: String
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Text("\(title) · ")
+                .lineLimit(1)
+                .truncationMode(.tail)
+            Text(deadline)
+                .lineLimit(1)
+                .fixedSize()
+                .layoutPriority(1)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

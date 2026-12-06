@@ -78,17 +78,17 @@ struct ItemDetailView: View {
                     .fill(item.urgency.color.opacity(0.15))
                     .frame(width: 64, height: 64)
                 Image(systemName: item.category.iconName)
-                    .font(.system(size: 26, weight: .semibold))
+                    .scaledFont(size: 26, weight: .semibold)
                     .foregroundStyle(item.urgency.color)
             }
 
             VStack(spacing: 4) {
                 Text(item.title)
-                    .font(.system(size: 22, weight: .bold))
+                    .scaledFont(size: 22, weight: .bold)
                     .foregroundStyle(Color.brandTextPrimary)
                     .multilineTextAlignment(.center)
                 Text(item.subcategory.map { "\(item.category.rawValue) · \($0)" } ?? item.category.rawValue)
-                    .font(.system(size: 14))
+                    .scaledFont(size: 14)
                     .foregroundStyle(Color.brandTextSecondary)
             }
 
@@ -97,7 +97,7 @@ struct ItemDetailView: View {
                     .fill(item.urgency.color)
                     .frame(width: 8, height: 8)
                 Text(item.dueDateFormatted)
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(size: 15, weight: .semibold)
                     .foregroundStyle(item.urgency.textColor)
             }
         }
@@ -113,11 +113,11 @@ struct ItemDetailView: View {
         VStack(spacing: 0) {
             HStack {
                 Text("Datum vypršení")
-                    .font(.system(size: 15))
+                    .scaledFont(size: 15)
                     .foregroundStyle(Color.brandTextSecondary)
                 Spacer()
                 Text(item.dueDate.formatted(Date.FormatStyle(date: .long, time: .omitted).locale(Locale(identifier: "cs_CZ"))))
-                    .font(.system(size: 15, weight: .medium))
+                    .scaledFont(size: 15, weight: .medium)
                     .foregroundStyle(Color.brandTextPrimary)
             }
             .padding(.vertical, 14)
@@ -128,10 +128,10 @@ struct ItemDetailView: View {
                     .frame(height: 1)
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Poznámka")
-                        .font(.system(size: 13))
+                        .scaledFont(size: 13)
                         .foregroundStyle(Color.brandTextSecondary)
                     Text(note)
-                        .font(.system(size: 15))
+                        .scaledFont(size: 15)
                         .foregroundStyle(Color.brandTextPrimary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -166,9 +166,11 @@ struct ItemDetailView: View {
             actionButton("Upravit", icon: "pencil") {
                 showingEditSheet = true
             }
+            // Destruktivní akce oddělená od ostatních, ať se nedá splést
             actionButton("Smazat", icon: "trash", destructive: true) {
                 showingDeleteAlert = true
             }
+            .padding(.top, 14)
         }
     }
 
@@ -181,9 +183,9 @@ struct ItemDetailView: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 Image(systemName: icon)
-                    .font(.system(size: 16, weight: .semibold))
+                    .scaledFont(size: 16, weight: .semibold)
                 Text(label)
-                    .font(.system(size: 16, weight: .semibold))
+                    .scaledFont(size: 16, weight: .semibold)
                 Spacer()
             }
             .foregroundStyle(destructive ? Color.urgencyCriticalText : Color.brandAccent)

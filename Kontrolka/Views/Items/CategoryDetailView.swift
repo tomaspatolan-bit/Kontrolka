@@ -36,7 +36,7 @@ struct CategoryDetailView: View {
                     heroCard
 
                     Text(category.usesThings ? "VĚCI" : "TERMÍNY")
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(size: 13, weight: .semibold)
                         .foregroundStyle(Color.brandTextPrimary)
                         .padding(.leading, 4)
 
@@ -95,11 +95,11 @@ struct CategoryDetailView: View {
 
             HStack {
                 Text(category.widgetTitle)
-                    .font(.system(size: 20, weight: .bold))
+                    .scaledFont(size: 20, weight: .bold)
                     .foregroundStyle(Color.brandTextPrimary)
                 Spacer()
                 Text(summaryLine)
-                    .font(.system(size: 13))
+                    .scaledFont(size: 13)
                     .foregroundStyle(Color.brandTextSecondary)
             }
         }
@@ -120,7 +120,7 @@ struct CategoryDetailView: View {
                 .accessibilityHidden(true)
         } else {
             Image(systemName: category.iconName)
-                .font(.system(size: 64))
+                .scaledFont(size: 64)
                 .foregroundStyle(Color.brandAccent)
                 .accessibilityHidden(true)
         }
@@ -141,10 +141,10 @@ struct CategoryDetailView: View {
     private var emptyState: some View {
         VStack(spacing: 8) {
             Text("Zatím žádné termíny")
-                .font(.system(size: 15, weight: .semibold))
+                .scaledFont(size: 15, weight: .semibold)
                 .foregroundStyle(Color.brandTextPrimary)
             Text("Přidej první termín tlačítkem níže.")
-                .font(.system(size: 13))
+                .scaledFont(size: 13)
                 .foregroundStyle(Color.brandTextSecondary)
         }
         .frame(maxWidth: .infinity)
@@ -158,11 +158,16 @@ struct CategoryDetailView: View {
             showingAdd = true
         } label: {
             Text(category.usesThings ? "Přidat věc" : "Přidat termín")
-                .font(.system(size: 16, weight: .semibold))
+                .scaledFont(size: 16, weight: .semibold)
                 .foregroundStyle(Color.brandAccent)
                 .frame(maxWidth: .infinity)
                 .frame(height: 51)
                 .background(
+                    // Podklad karty: na sytém gradientu by text i čárkovaný rámeček neměly kontrast
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Color.surfaceCardBase.opacity(0.9))
+                )
+                .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .stroke(Color.brandAccent, style: StrokeStyle(lineWidth: 1.5, dash: [6]))
                 )

@@ -64,9 +64,18 @@ func czechDays(_ n: Int) -> String {
 }
 
 extension TrackedItem {
+    /// Počet kalendářních dní do termínu (od dnešní půlnoci k půlnoci dne termínu).
+    /// Nezávisí na hodině: termín pozítří je „za 2 dny“ ráno i večer.
+    var daysUntilDue: Int {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let due = calendar.startOfDay(for: dueDate)
+        return calendar.dateComponents([.day], from: today, to: due).day ?? 0
+    }
+
     /// Kompaktní text termínu pro widgety ("za 5 dní", "zítra", "po termínu")
     var shortDeadline: String {
-        let days = Calendar.current.dateComponents([.day], from: Date(), to: dueDate).day ?? 0
+        let days = daysUntilDue
         if days < 0 { return "po termínu" }
         if days == 0 { return "dnes" }
         if days == 1 { return "zítra" }
@@ -83,7 +92,7 @@ extension TrackedItem {
 
     /// Sloupcový formát pro karty: do 30 dní počet dní, jinak přímo datum.
     var compactDeadline: String {
-        let days = Calendar.current.dateComponents([.day], from: Date(), to: dueDate).day ?? 0
+        let days = daysUntilDue
         if days < 0 { return "po termínu" }
         if days == 0 { return "dnes" }
         if days == 1 { return "zítra" }
@@ -92,7 +101,7 @@ extension TrackedItem {
     }
 
     var urgency: Urgency {
-        let daysRemaining = Calendar.current.dateComponents([.day], from: Date(), to: dueDate).day ?? 0
+        let daysRemaining = daysUntilDue
         
         if daysRemaining < 7 {
             return .critical
@@ -104,8 +113,7 @@ extension TrackedItem {
     }
     
     var dueDateFormatted: String {
-        let calendar = Calendar.current
-        let daysRemaining = calendar.dateComponents([.day], from: Date(), to: dueDate).day ?? 0
+        let daysRemaining = daysUntilDue
         
         if daysRemaining < 0 {
             let ago = abs(daysRemaining)

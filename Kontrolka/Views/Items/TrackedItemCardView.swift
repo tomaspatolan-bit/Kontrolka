@@ -76,7 +76,7 @@ struct TrackedItemCardView: View {
             
             // Vlastní chevron v brand sekundární barvě
             Image(systemName: "chevron.right")
-                .font(.system(size: 14, weight: .semibold))
+                .scaledFont(size: 14, weight: .semibold)
                 .foregroundStyle(Color.brandTextSecondary)
         }
         .padding(12)
@@ -108,7 +108,7 @@ struct TrackedItemCardView: View {
                     .glassEffect(.regular.tint(urgencyColor), in: Circle())
                 
                 Image(systemName: item.category.iconName)
-                    .font(.system(size: 18, weight: .semibold))
+                    .scaledFont(size: 18, weight: .semibold)
                     .foregroundStyle(.white)
             }
         } else {
@@ -118,7 +118,7 @@ struct TrackedItemCardView: View {
                     .fill(urgencyColor.opacity(0.15))
                     .frame(width: 44, height: 44)
                 Image(systemName: item.category.iconName)
-                    .font(.system(size: 18, weight: .semibold))
+                    .scaledFont(size: 18, weight: .semibold)
                     .foregroundStyle(urgencyColor)
             }
         }

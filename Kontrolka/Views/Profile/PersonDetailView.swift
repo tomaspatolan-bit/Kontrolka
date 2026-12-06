@@ -29,7 +29,7 @@ struct PersonDetailView: View {
                     heroCard
 
                     Text("DOKLADY")
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(size: 13, weight: .semibold)
                         .foregroundStyle(Color.brandTextPrimary)
                         .padding(.leading, 4)
 
@@ -79,11 +79,11 @@ struct PersonDetailView: View {
                 Circle().fill(Color.brandAccent)
                 if person.name.isEmpty {
                     Image(systemName: "person.fill")
-                        .font(.system(size: 28, weight: .bold))
+                        .scaledFont(size: 28, weight: .bold)
                         .foregroundStyle(Color.white)
                 } else {
                     Text(Profile.initial(from: person.name))
-                        .font(.system(size: 28, weight: .bold))
+                        .scaledFont(size: 28, weight: .bold)
                         .foregroundStyle(Color.white)
                 }
             }
@@ -91,10 +91,10 @@ struct PersonDetailView: View {
 
             VStack(spacing: 4) {
                 Text(person.name.isEmpty ? "Doplň profil" : person.name)
-                    .font(.system(size: 20, weight: .bold))
+                    .scaledFont(size: 20, weight: .bold)
                     .foregroundStyle(Color.brandTextPrimary)
                 Text(subtitle)
-                    .font(.system(size: 13))
+                    .scaledFont(size: 13)
                     .foregroundStyle(Color.brandTextSecondary)
             }
         }
@@ -120,10 +120,10 @@ struct PersonDetailView: View {
     private var emptyState: some View {
         VStack(spacing: 8) {
             Text("Zatím žádné doklady")
-                .font(.system(size: 15, weight: .semibold))
+                .scaledFont(size: 15, weight: .semibold)
                 .foregroundStyle(Color.brandTextPrimary)
             Text("Přidej doklad a jeho platnost tlačítkem níže.")
-                .font(.system(size: 13))
+                .scaledFont(size: 13)
                 .foregroundStyle(Color.brandTextSecondary)
         }
         .frame(maxWidth: .infinity)
@@ -135,11 +135,16 @@ struct PersonDetailView: View {
             showingAdd = true
         } label: {
             Text("Přidat doklad")
-                .font(.system(size: 16, weight: .semibold))
+                .scaledFont(size: 16, weight: .semibold)
                 .foregroundStyle(Color.brandAccent)
                 .frame(maxWidth: .infinity)
                 .frame(height: 51)
                 .background(
+                    // Podklad karty: na sytém gradientu by text i čárkovaný rámeček neměly kontrast
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Color.surfaceCardBase.opacity(0.9))
+                )
+                .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .stroke(Color.brandAccent, style: StrokeStyle(lineWidth: 1.5, dash: [6]))
                 )

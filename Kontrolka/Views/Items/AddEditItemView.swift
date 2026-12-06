@@ -177,7 +177,7 @@ struct AddEditItemView: View {
     private var header: some View {
         ZStack {
             Text(headerTitle)
-                .font(.system(size: 17, weight: .semibold))
+                .scaledFont(size: 17, weight: .semibold)
                 .foregroundStyle(Color.brandTextPrimary)
 
             HStack {
@@ -199,7 +199,7 @@ struct AddEditItemView: View {
     private func pillButton(_ label: String, textColor: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label)
-                .font(.system(size: 15, weight: .semibold))
+                .scaledFont(size: 15, weight: .semibold)
                 .foregroundStyle(textColor)
                 .padding(.horizontal, 18)
                 .padding(.vertical, 8)
@@ -213,7 +213,7 @@ struct AddEditItemView: View {
     @ViewBuilder
     private var flatForm: some View {
         TextField("Název", text: $title)
-            .font(.system(size: 17))
+            .scaledFont(size: 17)
             .padding(.vertical, 16)
             .accessibilityLabel("Název položky")
         rowDivider
@@ -224,7 +224,7 @@ struct AddEditItemView: View {
         // Datum vypršení
         HStack {
             Text("Datum vypršení")
-                .font(.system(size: 17))
+                .scaledFont(size: 17)
                 .foregroundStyle(Color.brandTextPrimary)
             Spacer()
             DatePicker("", selection: $dueDate, displayedComponents: .date)
@@ -237,7 +237,7 @@ struct AddEditItemView: View {
         // Podkategorie
         sectionLabel("Podkategorie (volitelné)")
         TextField("Např. STK, pneu, rozvody…", text: $subcategory)
-            .font(.system(size: 17))
+            .scaledFont(size: 17)
             .padding(.bottom, 8)
             .accessibilityLabel("Podkategorie")
         subcategoryChips
@@ -245,7 +245,7 @@ struct AddEditItemView: View {
         // Poznámka
         sectionLabel("Poznámka (volitelné)")
         TextField("Poznámka", text: $note, axis: .vertical)
-            .font(.system(size: 17))
+            .scaledFont(size: 17)
             .lineLimit(3...6)
             .padding(.bottom, 8)
             .accessibilityLabel("Poznámka")
@@ -261,7 +261,7 @@ struct AddEditItemView: View {
     private var assetForm: some View {
         if isNewThing {
             TextField("Název (např. Škoda Octavia)", text: $thingName)
-                .font(.system(size: 17))
+                .scaledFont(size: 17)
                 .padding(.vertical, 16)
                 .accessibilityLabel("Název věci")
             rowDivider
@@ -274,11 +274,11 @@ struct AddEditItemView: View {
         } else if let existingThing {
             HStack {
                 Text(existingThing.name)
-                    .font(.system(size: 17, weight: .semibold))
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundStyle(Color.brandTextPrimary)
                 Spacer()
                 Text(existingThing.category.widgetTitle)
-                    .font(.system(size: 13))
+                    .scaledFont(size: 13)
                     .foregroundStyle(Color.brandTextSecondary)
             }
             .padding(.vertical, 16)
@@ -287,7 +287,7 @@ struct AddEditItemView: View {
 
         sectionLabel(builderTitle)
         Text(builderHint)
-            .font(.system(size: 13))
+            .scaledFont(size: 13)
             .foregroundStyle(Color.brandTextSecondary)
             .padding(.bottom, 10)
 
@@ -296,13 +296,13 @@ struct AddEditItemView: View {
         // Vlastní termín
         HStack(spacing: 10) {
             TextField(customPlaceholder, text: $customDeadline)
-                .font(.system(size: 16))
+                .scaledFont(size: 16)
                 .accessibilityLabel(customPlaceholder)
             Button {
                 addCustomDeadline()
             } label: {
                 Image(systemName: "plus.circle.fill")
-                    .font(.system(size: 22))
+                    .scaledFont(size: 22)
                     .foregroundStyle(customDeadlineTrimmed == nil ? Color.brandTextSecondary : Color.brandAccent)
             }
             .buttonStyle(.plain)
@@ -316,7 +316,7 @@ struct AddEditItemView: View {
             rowDivider
             HStack(spacing: 8) {
                 Text(deadline.name)
-                    .font(.system(size: 16))
+                    .scaledFont(size: 16)
                     .foregroundStyle(Color.brandTextPrimary)
                     .lineLimit(1)
                 Spacer(minLength: 8)
@@ -327,7 +327,7 @@ struct AddEditItemView: View {
                     removeDeadline(deadline)
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 18))
+                        .scaledFont(size: 18)
                         .foregroundStyle(Color.brandTextSecondary)
                 }
                 .buttonStyle(.plain)
@@ -340,7 +340,7 @@ struct AddEditItemView: View {
     private var categoryRow: some View {
         HStack {
             Text("Kategorie")
-                .font(.system(size: 17))
+                .scaledFont(size: 17)
                 .foregroundStyle(Color.brandTextPrimary)
             Spacer()
             Picker("", selection: $category) {
@@ -367,7 +367,7 @@ struct AddEditItemView: View {
                             toggleDeadline(suggestion)
                         } label: {
                             Text(suggestion)
-                                .font(.system(size: 14, weight: .medium))
+                                .scaledFont(size: 14, weight: .medium)
                                 .foregroundStyle(selected ? Color.white : Color.brandAccent)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 7)
@@ -397,7 +397,7 @@ struct AddEditItemView: View {
                             subcategory = selected ? "" : suggestion
                         } label: {
                             Text(suggestion)
-                                .font(.system(size: 14, weight: .medium))
+                                .scaledFont(size: 14, weight: .medium)
                                 .foregroundStyle(selected ? Color.white : Color.brandAccent)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 7)
@@ -450,7 +450,7 @@ struct AddEditItemView: View {
 
     private func sectionLabel(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 13, weight: .semibold))
+            .scaledFont(size: 13, weight: .semibold)
             .foregroundStyle(Color.brandTextPrimary)
             .padding(.top, 24)
             .padding(.bottom, 8)
@@ -481,13 +481,13 @@ struct AddEditItemView: View {
                     }
                 } label: {
                     Label("Odstranit fotku", systemImage: "trash")
-                        .font(.system(size: 15))
+                        .scaledFont(size: 15)
                 }
             }
         } else {
             PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
                 Label("Přidat fotku dokladu", systemImage: "photo")
-                    .font(.system(size: 17))
+                    .scaledFont(size: 17)
                     .foregroundStyle(Color.brandAccent)
             }
         }

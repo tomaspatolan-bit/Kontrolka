@@ -36,6 +36,9 @@ struct KontrolkaApp: App {
                     OnboardingView()
                 }
             }
+            // Dynamic Type až po největší běžnou velikost: widgety dashboardu mají pevnou výšku
+            // a velikosti pro zpřístupnění by je rozbily. Delší texty se zkracují (název, ne lhůta).
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .task {
                 if DemoData.isEnabled {
                     DemoData.seed(into: sharedModelContainer.mainContext)

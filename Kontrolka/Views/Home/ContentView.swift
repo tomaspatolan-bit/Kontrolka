@@ -36,8 +36,8 @@ struct ContentView: View {
                                 .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
 
                             Text("VŠECHNY TERMÍNY")
-                                .font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(Color.brandTextSecondary)
+                                .scaledFont(size: 12, weight: .semibold)
+                                .foregroundStyle(Color.brandTextPrimary)
                                 .listRowSeparator(.hidden)
                                 .listRowBackground(Color.clear)
                                 .listRowInsets(EdgeInsets(top: 12, leading: 20, bottom: 4, trailing: 16))
@@ -112,10 +112,10 @@ struct PrehledSummaryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Sleduješ \(total) \(termWord(total))")
-                .font(.system(size: 17, weight: .semibold))
+                .scaledFont(size: 17, weight: .semibold)
                 .foregroundStyle(Color.brandTextPrimary)
             Text(subtitle)
-                .font(.system(size: 14))
+                .scaledFont(size: 14)
                 .foregroundStyle(Color.brandTextSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
