@@ -18,7 +18,7 @@ struct KontrolkaApp: App {
             TrackedThing.self,
             Person.self,
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: DemoData.isEnabled)
 
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
@@ -37,6 +37,9 @@ struct KontrolkaApp: App {
                 }
             }
             .task {
+                if DemoData.isEnabled {
+                    DemoData.seed(into: sharedModelContainer.mainContext)
+                }
                 migrateOrphanItemsIntoThings()
                 ensurePrimaryPersonAndDocuments()
             }
