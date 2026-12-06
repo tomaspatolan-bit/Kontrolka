@@ -23,7 +23,10 @@ enum DemoData {
         guard existing == 0 else { return }
 
         func days(_ n: Int) -> Date {
-            Calendar.current.date(byAdding: .day, value: n, to: Calendar.current.startOfDay(for: Date())) ?? Date()
+            // Konec dne, ať počet dní sedí bez ohledu na hodinu, kdy se snímek fotí
+            let start = Calendar.current.startOfDay(for: Date())
+            let day = Calendar.current.date(byAdding: .day, value: n + 1, to: start) ?? start
+            return day.addingTimeInterval(-60)
         }
 
         // Uživatel
@@ -73,7 +76,9 @@ enum DemoData {
         // Ploché kategorie
         context.insert(TrackedItem(title: "Cestovní pojištění", category: .insurance, subcategory: "Cestovní", dueDate: days(33)))
         context.insert(TrackedItem(title: "Záruka na pračku", category: .warranty, subcategory: "Spotřebič", dueDate: days(160)))
-        context.insert(TrackedItem(title: "Vrátit knihy do knihovny", category: .other, dueDate: days(6)))
+        context.insert(TrackedItem(title: "Vrátit knihy do knihovny", category: .other, dueDate: days(1)))
+        context.insert(TrackedItem(title: "Zaplatit poplatek za odpad", category: .other, dueDate: days(0)))
+        context.insert(TrackedItem(title: "Prodloužit parkovací kartu", category: .other, dueDate: days(-2)))
 
         try? context.save()
     }

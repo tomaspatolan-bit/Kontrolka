@@ -48,7 +48,7 @@ final class NotificationManager {
                 content.body = item.title
             } else {
                 content.title = "\(item.title)"
-                content.body = "Vyprší za \(daysBeforeDue) dní"
+                content.body = "Vyprší za \(czechDays(daysBeforeDue))"
             }
             
             content.sound = .default

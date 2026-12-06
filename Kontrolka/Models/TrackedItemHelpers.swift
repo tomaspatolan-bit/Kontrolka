@@ -54,6 +54,15 @@ extension Category {
     }
 }
 
+/// České skloňování počtu dní po předložce „za“: 1 den / 2–4 dny / 5+ dní.
+func czechDays(_ n: Int) -> String {
+    switch n {
+    case 1: return "1 den"
+    case 2...4: return "\(n) dny"
+    default: return "\(n) dní"
+    }
+}
+
 extension TrackedItem {
     /// Kompaktní text termínu pro widgety ("za 5 dní", "zítra", "po termínu")
     var shortDeadline: String {
@@ -61,7 +70,7 @@ extension TrackedItem {
         if days < 0 { return "po termínu" }
         if days == 0 { return "dnes" }
         if days == 1 { return "zítra" }
-        return "za \(days) dní"
+        return "za \(czechDays(days))"
     }
 
     /// Krátká platnost dokladu jako „MM/RR" (např. „10/32") — doklady mají obvykle jen měsíc a rok.
@@ -78,7 +87,7 @@ extension TrackedItem {
         if days < 0 { return "po termínu" }
         if days == 0 { return "dnes" }
         if days == 1 { return "zítra" }
-        if days <= 30 { return "za \(days) dní" }
+        if days <= 30 { return "za \(czechDays(days))" }
         return dueDate.formatted(date: .abbreviated, time: .omitted)
     }
 
@@ -99,13 +108,14 @@ extension TrackedItem {
         let daysRemaining = calendar.dateComponents([.day], from: Date(), to: dueDate).day ?? 0
         
         if daysRemaining < 0 {
-            return "Vypršelo před \(abs(daysRemaining)) dny"
+            let ago = abs(daysRemaining)
+            return ago == 1 ? "Vypršelo včera" : "Vypršelo před \(ago) dny"
         } else if daysRemaining == 0 {
             return "Vyprší dnes"
         } else if daysRemaining == 1 {
             return "Vyprší zítra"
         } else if daysRemaining <= 30 {
-            return "Vyprší za \(daysRemaining) dní"
+            return "Vyprší za \(czechDays(daysRemaining))"
         } else {
             return dueDate.formatted(date: .abbreviated, time: .omitted)
         }
