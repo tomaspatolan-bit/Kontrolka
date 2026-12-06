@@ -42,12 +42,13 @@ final class DemoScreenshotTests: XCTestCase {
         sleep(3) // doběhnou animace vstupu widgetů
         shot("10-domu")
 
-        // 2. Vozidlo → detail termínu
-        if tap(app.staticTexts["Škoda Octavia"].firstMatch) {
-            sleep(2)
+        // 2. Vozidlo → detail termínu. Po klepnutí počkat na správnou obrazovku
+        // (první klepnutí po spuštění občas nezabere, dokud doběhne animace vstupu).
+        if tap(app.staticTexts["Škoda Octavia"].firstMatch, until: app.navigationBars["Škoda Octavia"]) {
+            sleep(1)
             shot("11-vozidlo")
-            if tap(app.staticTexts["STK"].firstMatch) {
-                sleep(2)
+            if tap(app.staticTexts["STK"].firstMatch, until: app.navigationBars["Detail"]) {
+                sleep(1)
                 shot("12-detail-terminu")
                 back()
             }
@@ -100,6 +101,17 @@ final class DemoScreenshotTests: XCTestCase {
             sleep(2)
             shot("18-pridat")
         }
+    }
+
+    /// Klepne a počká, až se objeví cílová obrazovka; když ne, zkusí to až třikrát.
+    @discardableResult
+    private func tap(_ element: XCUIElement, until target: XCUIElement) -> Bool {
+        for attempt in 1...3 {
+            guard tap(element) else { return false }
+            if target.waitForExistence(timeout: 4) { return true }
+            print("SNIMKY: cíl se neukázal, pokus \(attempt)")
+        }
+        return false
     }
 
     @discardableResult
