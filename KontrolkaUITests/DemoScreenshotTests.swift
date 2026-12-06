@@ -42,22 +42,11 @@ final class DemoScreenshotTests: XCTestCase {
         sleep(3) // doběhnou animace vstupu widgetů
         shot("10-domu")
 
-        // 1b. Karusel vozidel: swipe na stránku „+“ (Přidat vozidlo)
-        let car = app.staticTexts["Škoda Octavia"]
-        if car.waitForExistence(timeout: 5) {
-            car.swipeLeft()
-            sleep(2)
-            shot("19-karusel-pridat")
-            car.swipeRight()
-            if !car.isHittable { app.staticTexts["Přidat vozidlo"].swipeRight() }
-            sleep(2)
-        }
-
         // 2. Vozidlo → detail termínu
-        if tap(app.staticTexts["Škoda Octavia"]) {
+        if tap(app.staticTexts["Škoda Octavia"].firstMatch) {
             sleep(2)
             shot("11-vozidlo")
-            if tap(app.staticTexts["STK"]) {
+            if tap(app.staticTexts["STK"].firstMatch) {
                 sleep(2)
                 shot("12-detail-terminu")
                 back()
@@ -66,14 +55,14 @@ final class DemoScreenshotTests: XCTestCase {
         }
 
         // 3. Osobní karta s doklady
-        if tap(app.staticTexts["Osobní karta"]) {
+        if tap(app.staticTexts["Osobní karta"].firstMatch) {
             sleep(2)
             shot("14-osobni-karta")
             back()
         }
 
         // 4. Domácnost a mazlíček
-        if tap(app.staticTexts["Byt"]) {
+        if tap(app.staticTexts["Byt"].firstMatch) {
             sleep(2)
             shot("15-domacnost")
             back()
@@ -91,9 +80,18 @@ final class DemoScreenshotTests: XCTestCase {
             shot("17-profil")
         }
 
-        // 7. Akční „+"
+        // 7. Karusel vozidel: swipe na stránku „+“ (Přidat vozidlo). Až na konci,
+        // protože karusel stránky zdvojuje a zpětný swipe nejde spolehlivě trefit.
         tap(homeTab)
-        sleep(1)
+        sleep(2)
+        let car = app.staticTexts["Škoda Octavia"].firstMatch
+        if car.waitForExistence(timeout: 5) {
+            car.swipeLeft()
+            sleep(2)
+            shot("19-karusel-pridat")
+        }
+
+        // 8. Akční „+"
         if tap(app.tabBars.buttons["Přidat"]) {
             sleep(2)
             shot("18-pridat")
