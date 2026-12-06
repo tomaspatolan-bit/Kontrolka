@@ -86,7 +86,11 @@ final class DemoScreenshotTests: XCTestCase {
         sleep(2)
         let car = app.staticTexts["Škoda Octavia"].firstMatch
         if car.waitForExistence(timeout: 5) {
-            car.swipeLeft()
+            // Pomalý tah o jednu stránku (rychlý swipe přeskočí o dvě a vrátí se na začátek)
+            let y = car.frame.midY / app.frame.height
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: y))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: y))
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.2)
             sleep(2)
             shot("19-karusel-pridat")
         }
